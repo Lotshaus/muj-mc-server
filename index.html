@@ -17,10 +17,12 @@
 </head>
 <body>
 <header class="bar">
-  <a class="brand" href="#top"><img src="img/lotshaus.png" width="44" height="44" alt="">Lotshausův server</a>
+  <a class="brand" href="#top"><img src="img/lotshaus.png" width="44" height="44" alt=""><span>Lotshausův server</span></a>
+  <nav class="tabs" aria-label="Stránky"><a href="#top" aria-current="page">Hlavní</a><a href="#hraci">Hráči</a></nav>
 </header>
 
 <main id="top">
+<div class="page" id="domu">
   <section class="hero">
     <div class="hero-text">
       <h1>Mami, to&nbsp;nejde pauznout</h1>
@@ -73,19 +75,51 @@
       <li><b>Co rozbiješ, oprav.</b> Creeper se počítá.</li>
       <li><b>Nepodváděj.</b> Žádné hacky ani x-ray.</li>
     </ul>
-    <div class="players">
-      <img src="img/lotshaus.png" width="240" height="240" loading="lazy" alt="Hlava postavy Lotshaus: žlutá kachna s modrou čepicí">
-      <div><h3>Lotshaus</h3><p>Majitel serveru. Něco nejde, něco zmizelo nebo chceš adresu? Napiš mu.</p></div>
-      <img src="img/kevin.png" width="240" height="240" loading="lazy" alt="Hlava postavy Kevina: Batman s bílýma očima">
-      <div><h3>Kevin</h3><p>Kevin je goat.</p></div>
-    </div>
   </section>
-</main>
 
 <footer class="dawn">
   <img src="img/postel.webp" width="1024" height="926" loading="lazy" alt="Kachna leží v posteli, v okně svítá a počítač pořád běží">
   <p class="night">Tak dobrou.</p>
   <p class="small">Fanouškovská stránka, nepatří k Mojangu ani Microsoftu.</p>
 </footer>
+</div>
+
+<div class="page" id="seznam" hidden>
+  <section class="crew">
+    <h1>Hráči</h1>
+    <ul>
+      <li>
+        <img class="body" src="img/lotshaus-postava.webp" width="320" height="445" alt="Postava Lotshaus: žlutá kachna s modrou čepicí">
+        <div class="who"><img src="img/lotshaus.png" width="64" height="64" alt=""><h2>Lotshaus</h2><span class="role">Owner</span></div>
+        <p>Něco nejde, něco zmizelo nebo chceš adresu serveru? Napiš mu.</p>
+      </li>
+      <li>
+        <img class="body" src="img/kevin-postava.webp" width="320" height="445" alt="Postava Kevina: Batman v šedém brnění">
+        <div class="who"><img src="img/kevin.png" width="64" height="64" alt=""><h2>Kevin</h2></div>
+        <p>Kevin je goat.</p>
+      </li>
+    </ul>
+  </section>
+</div>
+</main>
+<script>
+const home=document.getElementById('domu'),list=document.getElementById('seznam'),tabs=document.querySelectorAll('.tabs a');
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+let run=0,out;
+const slide=(el,from,to,ms)=>el.animate([{opacity:from?0:1,transform:`translateX(${from}px)`},{opacity:to?0:1,transform:`translateX(${to}px)`}],{duration:calm.matches?0:ms,easing:from?'cubic-bezier(.2,.8,.2,1)':'ease-in',fill:to?'forwards':'none'});
+async function show(animate){
+  const players=location.hash==='#hraci',next=players?list:home,prev=players?home:list,dir=players?1:-1,id=++run;
+  out?.cancel();out=null;
+  tabs.forEach((a,i)=>i===+players?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  document.title=players?'Hráči, Lotshausův server':'Lotshausův server';
+  if(!next.hidden&&prev.hidden)return;
+  if(animate){out=slide(prev,0,-48*dir,150);await new Promise(r=>setTimeout(r,calm.matches?0:150));if(id!==run)return}
+  prev.hidden=true;next.hidden=false;out?.cancel();
+  const target=!players&&location.hash.length>1&&document.getElementById(location.hash.slice(1));
+  if(target)target.scrollIntoView({behavior:'instant'});else scrollTo({top:0,behavior:'instant'});
+  if(animate)slide(next,48*dir,0,320);
+}
+addEventListener('hashchange',()=>show(true));show(false);
+</script>
 </body>
 </html>

@@ -8,7 +8,7 @@
 html{scroll-behavior:smooth;scroll-padding-top:5.5rem;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
 body{background:var(--night);color:var(--moon);font:400 1.0625rem/1.6 Onest,system-ui,sans-serif;overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
-h1,h2,h3,dt,.night,.clock{font-family:Jersey,Onest,sans-serif;font-weight:400;line-height:1;text-wrap:balance}
+h1,h2,h3,dt,.night{font-family:Jersey,Onest,sans-serif;font-weight:400;line-height:1;text-wrap:balance}
 h2{font-size:clamp(2.75rem,5.6vw,4.5rem);line-height:.9}
 p,dd,li{text-wrap:pretty}
 a{color:var(--duck);text-underline-offset:.2em}
@@ -18,7 +18,6 @@ section{padding-inline:var(--gut)}
 
 .bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:.75rem var(--gut);background:var(--night)}
 .brand{display:flex;align-items:center;gap:.75rem;min-height:44px;color:inherit;text-decoration:none;font-weight:600}
-.clock{font-size:2.25rem;color:var(--duck);font-variant-numeric:tabular-nums}
 
 .btn{display:inline-block;padding:.85rem 1.4rem;background:var(--duck);color:var(--deep);font-weight:700;text-decoration:none;box-shadow:inset 0 -5px 0 var(--beak);transition:transform .12s ease-out,background-color .12s ease-out}
 .btn:hover{background:#ffe272}

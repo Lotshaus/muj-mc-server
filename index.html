@@ -7,7 +7,7 @@
 <meta name="description" content="Minecraft server pro kamarády. Stroje a vlaky z Create, nová zvířata a voice chat.">
 <meta name="theme-color" content="#0a1c50">
 <meta property="og:title" content="Lotshausův server">
-<meta property="og:description" content="Ještě chvilku a jdu spát. Řekl někdo před 4 hodinami.">
+<meta property="og:description" content="Jen dodělám tenhle vlak a pak už fakt končím.">
 <meta property="og:image" content="https://lotshaus.github.io/muj-mc-server/img/nahled.jpg">
 <meta property="og:url" content="https://lotshaus.github.io/muj-mc-server/">
 <meta name="twitter:card" content="summary_large_image">
@@ -18,14 +18,13 @@
 <body>
 <header class="bar">
   <a class="brand" href="#top"><img src="img/lotshaus.png" width="44" height="44" alt="">Lotshausův server</a>
-  <p class="clock" aria-hidden="true">22:00</p>
 </header>
 
 <main id="top">
   <section class="hero">
     <div class="hero-text">
-      <h1>Ještě chvilku a&nbsp;jdu&nbsp;spát</h1>
-      <p class="lead">Řekl někdo před 4 hodinami. Minecraft server pro pár kamarádů, kde se staví stroje a jezdí vlaky.</p>
+      <h1>Jen dodělám tenhle vlak</h1>
+      <p class="lead">A pak už fakt končím. Minecraft server pro pár kamarádů, kde se staví stroje a nikdo nechodí spát včas.</p>
       <p class="actions"><a class="btn" href="#pripojeni">Jak se připojit</a></p>
     </div>
     <img class="hero-img" src="img/hero.webp" width="1328" height="1102" alt="Noční ostrov z kostek: dům se svítícími okny, větrný mlýn a parní vlak na viaduktu">
@@ -86,15 +85,5 @@
   <p class="night">Tak dobrou.</p>
   <p class="small">Fanouškovská stránka, nepatří k Mojangu ani Microsoftu.</p>
 </footer>
-<script>
-// The clock runs from 22:00 to 5:12 as you scroll: "ještě chvilku".
-const clock=document.querySelector('.clock');
-function tick(){
-  const max=document.documentElement.scrollHeight-innerHeight;
-  const m=(1320+Math.round(Math.min(1,Math.max(0,max>0?scrollY/max:0))*432))%1440;
-  clock.textContent=Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
-}
-addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);tick();
-</script>
 </body>
 </html>
